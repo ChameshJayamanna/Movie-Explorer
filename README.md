@@ -7,7 +7,7 @@ A responsive movie discovery web application built with React and the TMDb API. 
 * User login interface
 * Trending movies from TMDb
 * Movie search
-* Infinite scrolling for search results
+* Load More pagination for search results
 * Movie posters, titles, release years, and ratings
 * Detailed movie information
 * Movie overview and genres

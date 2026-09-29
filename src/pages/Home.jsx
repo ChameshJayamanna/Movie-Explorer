@@ -4,8 +4,8 @@ import {
     CircularProgress,
     Box,
     Paper,
+    Button,
 } from "@mui/material";
-import { useEffect, useRef } from "react";
 import { useMovies } from "../context/MovieContext";
 import MovieCard from "../components/MovieCard";
 import SearchBar from "../components/SearchBar";
@@ -22,33 +22,6 @@ const Home = () => {
         loadMoreSearchResults,
         loadingMore,
     } = useMovies();
-
-    const loadMoreRef = useRef(null);
-
-    useEffect(() => {
-        if (!searchQuery) {
-            return;
-        }
-
-        const observer = new IntersectionObserver(
-            (entries) => {
-                if (entries[0].isIntersecting) {
-                    loadMoreSearchResults();
-                }
-            },
-            {
-                threshold: 1.0,
-            }
-        );
-
-        if (loadMoreRef.current) {
-            observer.observe(loadMoreRef.current);
-        }
-
-        return () => {
-            observer.disconnect();
-        };
-    }, [searchQuery, loadMoreSearchResults]);
 
     if (loading) {
         return (
@@ -86,8 +59,6 @@ const Home = () => {
             }}
         >
             <Container maxWidth="xl">
-
-                {/* Hero / Search Section */}
                 <Paper
                     elevation={0}
                     sx={{
@@ -127,7 +98,6 @@ const Home = () => {
                     <SearchBar />
                 </Paper>
 
-                {/* Section Heading */}
                 <Box sx={{ mb: 3 }}>
                     <Typography
                         variant="h4"
@@ -147,7 +117,13 @@ const Home = () => {
                 </Box>
 
                 {searchLoading && (
-                    <Box sx={{ display: "flex", justifyContent: "center", mb: 3 }}>
+                    <Box
+                        sx={{
+                            display: "flex",
+                            justifyContent: "center",
+                            mb: 3,
+                        }}
+                    >
                         <CircularProgress size={28} />
                     </Box>
                 )}
@@ -166,14 +142,13 @@ const Home = () => {
                         </Typography>
                     )}
 
-
                 <Box
                     sx={{
                         display: "grid",
                         gridTemplateColumns: {
                             xs: "repeat(2, 1fr)",
                             sm: "repeat(3, 1fr)",
-                            lg: "repeat(4, 1fr)",
+                            xl: "repeat(4, 1fr)",
                         },
                         gap: { xs: 2, sm: 3 },
                     }}
@@ -183,17 +158,28 @@ const Home = () => {
                     ))}
                 </Box>
 
-                {/* Infinite Scroll Loader */}
-                {searchQuery && (
+                {searchQuery && searchResults.length > 0 && (
                     <Box
-                        ref={loadMoreRef}
                         sx={{
                             display: "flex",
                             justifyContent: "center",
                             py: 5,
                         }}
                     >
-                        {loadingMore && <CircularProgress />}
+                        <Button
+                            variant="outlined"
+                            onClick={loadMoreSearchResults}
+                            disabled={loadingMore}
+                            sx={{
+                                px: 4,
+                                py: 1.2,
+                                borderRadius: 2,
+                                fontWeight: 600,
+                                textTransform: "none",
+                            }}
+                        >
+                            {loadingMore ? "Loading..." : "Load More"}
+                        </Button>
                     </Box>
                 )}
             </Container>
@@ -202,3 +188,4 @@ const Home = () => {
 };
 
 export default Home;
+
